@@ -16,7 +16,7 @@ export function BackToTop() {
           key="back-to-top"
           href="#main"
           aria-label="Back to top"
-          className="back-to-top group fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-pill border border-surface-border bg-surface-raised shadow-lift transition-colors hover:border-accent/50 hover:text-accent"
+          className="back-to-top group fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center border border-surface-border bg-surface-raised transition-colors hover:border-accent/50 hover:text-accent"
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: 12 }}

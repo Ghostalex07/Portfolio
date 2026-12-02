@@ -3,11 +3,11 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import { List, X, GithubLogo, LinkedinLogo, EnvelopeSimple } from "@phosphor-icons/react";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Certs", href: "#certs" },
+  { label: "About", href: "#about", number: "02" },
+  { label: "Experience", href: "#experience", number: "03" },
+  { label: "Skills", href: "#skills", number: "04" },
+  { label: "Projects", href: "#projects", number: "05" },
+  { label: "Credentials", href: "#certs", number: "06" },
 ];
 
 export function Navbar() {
@@ -160,36 +160,38 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6 md:pt-5">
-        <div
-          inert={concealed ? true : undefined}
-          className={`mx-auto flex max-w-[80rem] items-center justify-between gap-4 rounded-pill border py-2 pl-5 pr-2 transition-[transform,opacity] duration-500 ease-out-expo md:gap-8 md:px-6 ${
-            scrolled ? "nav-glass" : "nav-glass-rest"
-          } ${concealed ? "-translate-y-[140%] opacity-0" : "translate-y-0 opacity-100"}`}
-        >
+      <header
+        inert={concealed ? true : undefined}
+        className={`fixed inset-x-0 top-0 z-50 border-b border-surface-border/80 transition-[transform,opacity] duration-500 ease-out-expo ${
+          scrolled ? "bg-surface" : "bg-surface/80"
+        } ${concealed ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"}`}
+      >
+        <div className="mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-5 px-5 md:px-8">
           <a
             href="#main"
-            className="rounded-pill px-1 font-mono text-lg font-bold tracking-tight text-accent"
+            aria-label="Alejandro Blanco, back to top"
+            className="group -mx-1 inline-flex min-h-11 items-center gap-2.5 px-1 font-mono text-sm font-bold tracking-tight text-text-primary"
           >
-            <span className="group inline-block">
-              AB
-              <span className="inline-block transition-transform duration-300 group-hover:translate-y-[-2px]">_</span>
-            </span>
+            <span className="h-2 w-2 bg-accent transition-transform duration-300 group-hover:translate-x-0.5" />
+            AB
           </a>
 
-          <nav className="hidden items-center gap-7 text-xs font-mono uppercase tracking-widest md:flex">
+          <nav className="hidden items-center gap-6 font-mono text-[10px] uppercase tracking-[0.18em] md:flex">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 aria-current={active === item.href ? "true" : undefined}
-                className={`relative transition-colors hover:text-accent ${
+                className={`group relative flex min-h-11 items-center gap-1.5 transition-colors hover:text-accent ${
                   active === item.href ? "text-accent" : "text-text-secondary"
                 }`}
               >
+                <span className="text-text-muted transition-colors group-hover:text-accent/70">
+                  {item.number}
+                </span>
                 {item.label}
                 <span
-                  className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ease-out-expo ${
+                  className={`absolute -bottom-2 left-0 h-px bg-accent transition-all duration-300 ease-out-expo ${
                     active === item.href ? "w-full" : "w-0"
                   }`}
                 />
@@ -203,38 +205,38 @@ export function Navbar() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="text-text-secondary transition-colors hover:text-accent"
+              className="flex h-10 w-10 items-center justify-center text-text-secondary transition-colors hover:text-accent"
             >
-              <LinkedinLogo className="h-5 w-5" weight="regular" />
+              <LinkedinLogo className="h-4 w-4" weight="regular" />
             </a>
             <a
               href="https://github.com/Ghostalex07"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="text-text-secondary transition-colors hover:text-accent"
+              className="flex h-10 w-10 items-center justify-center text-text-secondary transition-colors hover:text-accent"
             >
-              <GithubLogo className="h-5 w-5" weight="regular" />
+              <GithubLogo className="h-4 w-4" weight="regular" />
             </a>
             <a
               href="mailto:Alejandro.bj007@gmail.com"
               aria-label="Email"
-              className="text-text-secondary transition-colors hover:text-accent"
+              className="flex h-10 w-10 items-center justify-center text-text-secondary transition-colors hover:text-accent"
             >
-              <EnvelopeSimple className="h-5 w-5" weight="regular" />
+              <EnvelopeSimple className="h-4 w-4" weight="regular" />
             </a>
           </div>
 
           <button
             ref={toggleRef}
             type="button"
-            className="rounded-pill border border-surface-border/70 p-1.5 text-accent transition-colors hover:border-accent/50 md:hidden"
+            className="flex h-11 w-11 items-center justify-center border border-surface-border text-accent transition-colors hover:border-accent/50 md:hidden"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            {open ? <X className="h-5 w-5" weight="regular" /> : <List className="h-6 w-6" weight="regular" />}
+            {open ? <X className="h-5 w-5" weight="regular" /> : <List className="h-5 w-5" weight="regular" />}
           </button>
         </div>
       </header>
@@ -251,28 +253,34 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="nav-glass fixed inset-x-4 bottom-4 top-[4.5rem] z-50 overflow-y-auto rounded-card px-6 py-6 md:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto border-t border-surface-border bg-surface px-6 py-8 md:hidden"
           >
-            <nav className="flex flex-col gap-5 font-mono text-sm uppercase tracking-widest">
+            <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.22em] text-text-muted">
+              Navigation
+            </p>
+            <nav className="flex flex-col border-t border-surface-border">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="transition-colors hover:text-accent"
+                  className="flex min-h-14 items-center justify-between border-b border-surface-border py-4 text-2xl font-medium tracking-tight text-text-primary transition-colors hover:text-accent"
                 >
                   {item.label}
+                  <span className="font-mono text-[10px] tracking-[0.18em] text-text-muted">
+                    {item.number}
+                  </span>
                 </a>
               ))}
             </nav>
-            <div className="mt-6 flex gap-5 border-t border-surface-border pt-5">
-              <a href="https://www.linkedin.com/in/alejandroblancojimenez/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <div className="mt-8 flex gap-6 border-t border-surface-border pt-6">
+              <a href="https://www.linkedin.com/in/alejandroblancojimenez/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="flex h-10 w-10 items-center justify-center">
                 <LinkedinLogo className="h-5 w-5 text-text-secondary" weight="regular" />
               </a>
-              <a href="https://github.com/Ghostalex07" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <a href="https://github.com/Ghostalex07" target="_blank" rel="noreferrer" aria-label="GitHub" className="flex h-10 w-10 items-center justify-center">
                 <GithubLogo className="h-5 w-5 text-text-secondary" weight="regular" />
               </a>
-              <a href="mailto:Alejandro.bj007@gmail.com" aria-label="Email">
+              <a href="mailto:Alejandro.bj007@gmail.com" aria-label="Email" className="flex h-10 w-10 items-center justify-center">
                 <EnvelopeSimple className="h-5 w-5 text-text-secondary" weight="regular" />
               </a>
             </div>

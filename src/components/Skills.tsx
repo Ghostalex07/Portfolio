@@ -13,39 +13,53 @@ interface Category {
 
 const CATEGORIES: Category[] = [
   {
-    label: "Languages",
+    label: "Languages & Web",
     skills: [
-      { name: "Java", core: true },
       { name: "Python", core: true },
-      { name: "C", core: true },
-      { name: "COBOL" },
-      { name: "MIPS Assembly" },
+      { name: "Java", core: true },
+      { name: "TypeScript" },
+      { name: "C" },
+      { name: "Bash" },
+      { name: "Angular" },
+      { name: "React" },
       { name: "HTML/CSS" },
     ],
   },
   {
-    label: "Cloud & DevOps",
+    label: "QA & Testing",
+    skills: [
+      { name: "Playwright", core: true },
+      { name: "Selenium", core: true },
+      { name: "Gherkin / BDD" },
+      { name: "API testing" },
+      { name: "pytest" },
+      { name: "Xray" },
+      { name: "Jira" },
+    ],
+  },
+  {
+    label: "Cloud & Systems",
     skills: [
       { name: "Azure", core: true },
       { name: "AWS" },
       { name: "Docker", core: true },
-      { name: "Git", core: true },
+      { name: "CI/CD" },
+      { name: "GitHub Actions" },
       { name: "Linux", core: true },
+      { name: "Maven" },
+      { name: "Git" },
     ],
   },
   {
-    label: "Security",
+    label: "Security & Data",
     skills: [
-      { name: "Cybersecurity", core: true },
-      { name: "Network Security" },
-      { name: "Identity & Access" },
-      { name: "Microsoft Sentinel" },
-      { name: "Microsoft 365 Defender" },
+      { name: "Threat analysis", core: true },
+      { name: "Access control" },
+      { name: "Firewalls" },
+      { name: "Phishing detection" },
+      { name: "MySQL" },
+      { name: "PostgreSQL" },
     ],
-  },
-  {
-    label: "Data & AI",
-    skills: ["Machine Learning", "Transformers", "Jupyter Notebook", "R"].map((name) => ({ name })),
   },
 ];
 
@@ -60,9 +74,8 @@ export function Skills() {
     if (reduce) return;
     gsap.fromTo(
       ".skill-cat",
-      { opacity: 0, y: 24 },
+      { y: 20 },
       {
-        opacity: 1,
         y: 0,
         duration: 0.7,
         ease: "power3.out",
@@ -73,49 +86,67 @@ export function Skills() {
   }, [reduce]);
 
   return (
-    <section ref={scope} id="skills" className="relative scroll-mt-24 border-t border-surface-border py-16 md:py-24">
+    <section
+      ref={scope}
+      id="skills"
+      className="relative scroll-mt-24 border-t border-surface-border bg-surface-raised py-20 md:py-28"
+    >
       <div className="mx-auto w-full max-w-[80rem] px-6 sm:px-8 lg:px-12">
-        {/* El dato va delante y el titulo detras: es el unico encabezado de la
-            pagina que no los ordena de izquierda a derecha. En movil la
-            columna cae debajo por orden de lectura, asi que el titular sigue
-            siendo lo primero. La frase de apoyo anterior
-            ("core stack, others are working knowledge") era un titulo mas
-            repetido en verso pequeno; los dos numeros dicen lo mismo y el
-            acento de `core` conserva el codigo de las pills. */}
-        <div className="mb-10 flex flex-col gap-x-10 gap-y-3 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="text-h2-sm font-bold tracking-tight text-text-primary">
-            Skills
-          </h2>
-          <div className="font-mono text-xs leading-relaxed text-text-muted sm:text-right">
-            <p>
-              <span className="text-text-primary">{SKILL_COUNT}</span> skills
+        <div className="grid gap-10 lg:grid-cols-[0.3fr_1fr] lg:gap-16">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-muted">
+              04 / Skills
             </p>
-            <p>
-              <span className="text-accent">{CORE_COUNT}</span> core
+            <p className="mt-5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">
+              <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" /> core
             </p>
           </div>
-        </div>
 
-        <div className="grid gap-x-12 gap-y-14 md:grid-cols-2">
-          {CATEGORIES.map((cat) => (
-            <div key={cat.label} className="skill-cat">
-              <h3 className="mb-5 text-h3 font-bold text-text-primary">{cat.label}</h3>
-              <div className="flex flex-wrap gap-2.5">
-                {cat.skills.map((skill) => (
-                  <span
-                    key={skill.name}
-                    className={
-                      skill.core
-                        ? "rounded-pill border border-accent/40 bg-accent-muted px-4 py-2 text-sm text-accent-soft transition-colors hover:border-accent hover:text-accent"
-                        : "rounded-pill border border-surface-border bg-surface-raised px-4 py-2 text-sm text-text-secondary transition-colors hover:border-accent/40 hover:text-accent"
-                    }
-                  >
-                    {skill.name}
-                  </span>
-                ))}
-              </div>
+          <div>
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-surface-border pb-6">
+              <h2 className="text-h2 font-semibold tracking-[-0.04em] text-text-primary">
+                What I work with
+              </h2>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted">
+                <span className="text-text-primary">{SKILL_COUNT}</span> skills /{" "}
+                <span className="text-accent">{CORE_COUNT}</span> core
+              </p>
             </div>
-          ))}
+
+            <div className="grid gap-x-12 gap-y-10 pt-8 md:grid-cols-2">
+              {CATEGORIES.map((cat, index) => (
+                <div key={cat.label} className="skill-cat">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-surface-border pb-3">
+                    <h3 className="text-h3 font-semibold tracking-tight text-text-primary">
+                      {cat.label}
+                    </h3>
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-text-muted">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <ul className="mt-2">
+                    {cat.skills.map((skill) => (
+                      <li
+                        key={skill.name}
+                        className="flex items-center gap-2.5 border-b border-surface-border/60 py-2 text-sm"
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 shrink-0 ${
+                            skill.core ? "bg-accent" : "bg-surface-border"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className={skill.core ? "text-text-primary" : "text-text-secondary"}>
+                          {skill.name}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

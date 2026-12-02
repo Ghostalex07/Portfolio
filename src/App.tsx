@@ -14,11 +14,10 @@ export default function App() {
     <div className="relative min-h-screen grain">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-surface"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-chip focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-surface"
       >
         Skip to content
       </a>
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_-5%,rgba(231,169,80,0.05),transparent)]" />
       <Navbar />
       <main id="main" tabIndex={-1} className="relative z-10">
         <ErrorBoundary>

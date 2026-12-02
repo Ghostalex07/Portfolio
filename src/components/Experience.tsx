@@ -3,22 +3,34 @@ import { useGSAP } from "../hooks/useGSAP";
 
 const EXPERIENCE = [
   {
-    role: "Software Development Intern",
+    role: "Software Developer",
     company: "DIGITAL55",
-    period: "07/2026 - Present",
+    period: "07/2026 — Present",
     current: true,
     points: [
-      "Developing backend features with Python and Java on real-world products within the engineering team.",
-      "Building frontend interfaces with Angular and translating designs into responsive HTML & CSS.",
-      "Working in an Agile team, running Scrum ceremonies and tracking work in Jira.",
-      "Coordinating and communicating development progress with team leads and stakeholders.",
+      "Building full-stack features with Python, Java and Angular across backend and HTML/CSS frontends.",
+      "Automating E2E and API tests with Playwright and Selenium, including BDD scenarios in Gherkin.",
+      "Managing test cases and traceability in Xray, and tracking work in Jira within a Scrum team.",
+      "Working with Maven builds, Docker containers and Git/GitHub.",
     ],
-    stack: ["Python", "Java", "Angular", "Git", "Scrum"],
+    stack: ["Python", "Java", "Angular", "Playwright", "Selenium", "Docker"],
+  },
+  {
+    role: "IT Instructor",
+    company: "Freelance",
+    period: "06/2025 — 09/2025",
+    current: false,
+    points: [
+      "Taught IT fundamentals adapted to each student's level.",
+      "Explained technical concepts in plain language and adjusted the pace to the student.",
+    ],
+    stack: ["Teaching", "IT Fundamentals"],
   },
   {
     role: "IT Specialist",
     company: "RTTC",
-    period: "01/2024 - 03/2025",
+    period: "01/2024 — 03/2025",
+    current: false,
     points: [
       "Modernized outdated machines and updated aging hardware, improving the reliability of day-to-day operations.",
       "Provided specialized technical support and streamlined internal IT processes.",
@@ -34,10 +46,9 @@ export function Experience() {
     if (reduce) return;
     gsap.fromTo(
       ".exp-item",
-      { opacity: 0, x: -24 },
+      { y: 20 },
       {
-        opacity: 1,
-        x: 0,
+        y: 0,
         duration: 0.8,
         ease: "power3.out",
         stagger: 0.12,
@@ -49,66 +60,68 @@ export function Experience() {
   return (
     <section ref={scope} id="experience" className="relative scroll-mt-24 py-20 md:py-28">
       <div className="mx-auto w-full max-w-[80rem] px-6 sm:px-8 lg:px-12">
-        {/* El encabezado no flota encima de la lista: entra en la columna del
-            eje y el filete vertical arranca en el propio titulo. La seccion se
-            lee como una sola linea de tiempo con el titular como primer punto,
-            no como un h2 suelto seguido de un timeline. */}
-        <div className="relative">
-          <span className="absolute bottom-0 top-1.5 left-[7px] w-px bg-surface-border" />
-
-          <div className="mb-10 pl-10 md:pl-12">
-            <h2 className="text-h2-sm font-bold tracking-tight text-text-primary">
-              Experience
-            </h2>
+        <div className="grid gap-10 lg:grid-cols-[0.3fr_1fr] lg:gap-16">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-text-muted">
+              03 / Experience
+            </p>
           </div>
 
-          <div className="space-y-16">
-            {EXPERIENCE.map((job) => (
-              <article key={job.role} className="exp-item relative pl-10 md:pl-12">
-                <span
-                  className={`absolute left-[7px] top-[7px] h-[13px] w-[13px] -translate-x-1/2 rounded-full border-2 ${
-                    job.current
-                      ? "border-accent bg-accent"
-                      : "border-surface-border bg-surface"
-                  }`}
-                />
+          <div>
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-surface-border pb-6">
+              <h2 className="text-h2 font-semibold tracking-[-0.04em] text-text-primary">
+                Where I've worked
+              </h2>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted">
+                03 roles
+              </p>
+            </div>
 
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <h3 className="text-h3 font-bold tracking-tight text-text-primary">
-                    {job.role}
+            <div>
+              {EXPERIENCE.map((job, index) => (
+                <article
+                  key={job.role}
+                  className="exp-item grid gap-5 border-b border-surface-border py-8 md:grid-cols-[12rem_1fr] md:gap-10 md:py-10"
+                >
+                  <div>
+                    <p className="font-mono text-[11px] tracking-[0.12em] text-text-muted">
+                      0{index + 1} / {job.period}
+                    </p>
+                    <p className="mt-2 font-mono text-sm text-accent">{job.company}</p>
                     {job.current && (
-                      <span className="ml-3 inline-flex translate-y-[-2px] items-center gap-1.5 rounded-pill bg-accent-muted px-2.5 py-0.5 align-middle font-mono text-micro uppercase tracking-wider text-accent">
-                        Currently
-                      </span>
+                      <p className="mt-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-text-secondary">
+                        <span className="h-1.5 w-1.5 bg-accent" aria-hidden="true" />
+                        Current
+                      </p>
                     )}
-                  </h3>
-                  <div className="flex items-baseline gap-2">
-                    <p className="font-mono text-sm text-accent">{job.company}</p>
-                    {job.period && <p className="font-mono text-xs text-text-muted">{job.period}</p>}
                   </div>
-                </div>
 
-                <ul className="mt-5 max-w-[68ch] space-y-3">
-                  {job.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-text-secondary md:text-base">
-                      <span className="mt-0.5 text-accent">→</span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <div>
+                    <h3 className="text-h3 font-semibold tracking-tight text-text-primary">
+                      {job.role}
+                    </h3>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {job.stack.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-pill border border-surface-border bg-surface-raised px-3 py-1 font-mono text-micro text-text-secondary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+                    <ul className="mt-5 max-w-[64ch] space-y-2.5">
+                      {job.points.map((point) => (
+                        <li
+                          key={point}
+                          className="grid grid-cols-[1rem_1fr] gap-2 text-sm leading-relaxed text-text-secondary md:text-base"
+                        >
+                          <span className="text-text-muted" aria-hidden="true">
+                            —
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <p className="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-text-muted">
+                      {job.stack.join(" / ")}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

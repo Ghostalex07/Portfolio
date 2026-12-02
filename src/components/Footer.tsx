@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { LinkedinLogo, ArrowUpRight, Copy, Check } from "@phosphor-icons/react";
+import { ArrowUpRight, Copy, Check } from "@phosphor-icons/react";
 
 const EMAIL = "Alejandro.bj007@gmail.com";
 
@@ -7,8 +7,6 @@ export function Footer() {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Un solo temporizador vivo: dos clicks creates dos timers y el primero resetea
-  // el estado antes de tiempo.
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
@@ -25,91 +23,101 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-surface-border py-24 md:py-32">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+    <footer className="on-bone relative border-t border-ink/15 bg-bone py-20 text-ink md:py-28">
       <div className="mx-auto w-full max-w-[80rem] px-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-12">
+        <div className="grid gap-10 lg:grid-cols-[0.3fr_1fr] lg:gap-16">
           <div>
-            <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight md:text-5xl">
-              Let's build something
-              <span className="text-accent"> resilient</span>.
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted">
+              07 / Contact
+            </p>
+          </div>
+
+          <div>
+            <h2 className="max-w-[18ch] text-balance text-display font-semibold leading-[0.98] tracking-[-0.045em] text-ink">
+              Let's build something <span className="text-accent-ink">resilient.</span>
             </h2>
-            <p className="mt-4 flex max-w-md items-center gap-3 font-mono text-sm text-text-secondary">
-              {EMAIL}
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex min-h-11 items-center font-mono text-sm text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-accent-ink md:text-base"
+              >
+                {EMAIL}
+              </a>
               <button
                 type="button"
                 onClick={copyEmail}
                 aria-label={copied ? "Email copied" : "Copy email address"}
-                className={`inline-flex items-center gap-1.5 rounded-pill border px-3 py-1 text-xs transition-colors ${
+                className={`inline-flex h-11 items-center gap-1.5 border px-3 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
                   copied
-                    ? "border-accent/50 text-accent"
-                    : "border-surface-border text-text-muted hover:border-accent/40 hover:text-accent"
+                    ? "border-accent-ink text-accent-ink"
+                    : "border-ink/20 text-ink-muted hover:border-accent-ink hover:text-accent-ink"
                 }`}
               >
-                {copied ? <Check className="h-3.5 w-3.5" weight="bold" /> : <Copy className="h-3.5 w-3.5" weight="regular" />}
-                {copied ? "Copied!" : "Copy"}
+                {copied ? (
+                  <Check className="h-3.5 w-3.5" weight="bold" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" weight="regular" />
+                )}
+                {copied ? "Copied" : "Copy"}
               </button>
-            </p>
-          </div>
+            </div>
 
-          <div className="grid gap-10 border-t border-surface-border pt-10 sm:grid-cols-2 md:grid-cols-3">
-            <div>
-              <p className="mb-4 text-xs font-semibold text-text-muted">
-                Connect
-              </p>
-              <div className="flex flex-col gap-3">
-                <a
-                  href="https://www.linkedin.com/in/alejandroblancojimenez/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-accent"
-                >
-                  LinkedIn
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" weight="regular" />
-                </a>
-                <a
-                  href="https://github.com/Ghostalex07"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-accent"
-                >
-                  GitHub
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" weight="regular" />
-                </a>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="group inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-accent"
-                >
-                  Email
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" weight="regular" />
-                </a>
+            <div className="mt-12 grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-3">
+              <div>
+                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Connect
+                </p>
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href="https://www.linkedin.com/in/alejandroblancojimenez/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-ink transition-colors hover:text-accent-ink"
+                  >
+                    LinkedIn
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" weight="regular" />
+                  </a>
+                  <a
+                    href="https://github.com/Ghostalex07"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-ink transition-colors hover:text-accent-ink"
+                  >
+                    GitHub
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" weight="regular" />
+                  </a>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-ink transition-colors hover:text-accent-ink"
+                  >
+                    Email
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" weight="regular" />
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Based in
+                </p>
+                <p className="text-sm text-ink">Tres Cantos, Madrid, Spain</p>
+                <p className="mt-1 text-xs text-ink-muted">Final year of Computer Engineering</p>
+                <p className="mt-1 text-xs text-ink-muted">Spanish native · English B2</p>
+              </div>
+
+              <div>
+                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Currently
+                </p>
+                <p className="text-sm text-ink">Software developer at DIGITAL55</p>
               </div>
             </div>
 
-            <div>
-              <p className="mb-4 text-xs font-semibold text-text-muted">
-                Based in
-              </p>
-              <p className="text-sm font-medium text-text-secondary">
-                Tres Cantos, Madrid, Spain
-              </p>
-              <p className="mt-1 text-xs text-text-muted">final year of Computer Engineering</p>
+            <div className="mt-12 flex flex-col gap-2 border-t border-ink/15 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+              <span>&copy; {new Date().getFullYear()} Alejandro Blanco</span>
+              <span>Built with React &amp; Vite</span>
             </div>
-
-            <div>
-              <p className="mb-4 text-xs font-semibold text-text-muted">
-                Currently
-              </p>
-              <p className="text-sm font-medium text-text-secondary">Software intern at DIGITAL55</p>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3 border-t border-surface-border pt-8 font-mono text-micro uppercase tracking-widest text-text-muted sm:flex-row sm:items-center sm:justify-between">
-            <span>&copy; {new Date().getFullYear()} Alejandro Blanco</span>
-            <span className="flex items-center gap-2">
-              <LinkedinLogo className="h-3 w-3" weight="regular" />
-              built with React &amp; Vite
-            </span>
           </div>
         </div>
       </div>

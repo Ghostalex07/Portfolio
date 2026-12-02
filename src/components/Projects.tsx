@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { GithubLogo, Star, GitFork } from "@phosphor-icons/react";
+import { ArrowUpRight, GithubLogo, Star, GitFork } from "@phosphor-icons/react";
 import { useReducedMotion } from "motion/react";
 import { useGSAP } from "../hooks/useGSAP";
 
@@ -29,44 +29,35 @@ interface FeaturedRepo {
 
 const FEATURED: FeaturedRepo[] = [
   {
-    name: "YouMuDow",
+    name: "cpu8",
     description:
-      "Cross-platform music & video downloader built with Python and yt-dlp: desktop GUI, reusable CLI, download queue, embedded metadata, persistent config, and CI/CD.",
-    language: "Python",
-    topics: ["python", "yt-dlp", "desktop"],
+      "Synthesizable 8-bit von Neumann CPU in Verilog, with assembler, disassembler and Python reference simulator. Verified with testbenches, golden-model regression and differential RTL-vs-model fuzzing; synthesized for iCEstick (iCE40HX1K).",
+    language: "Verilog",
+    topics: ["verilog", "fpga", "computer-architecture"],
   },
   {
     name: "phishing-domain-detection",
     description:
-      "Machine Learning project that detects phishing domains using domain-based features and classification models. My first real project mixing security and data.",
+      "Modular pipeline that detects typosquatting domains from public Certificate Transparency logs. Domain normalization, RapidFuzz edit-distance scoring and connected-components clustering; every suspicion is backed by a base domain and a similarity score.",
     language: "Python",
-    topics: ["security", "machine-learning", "python"],
+    topics: ["security", "certificate-transparency", "python"],
   },
   {
-    name: "Mips-Python-Simulator",
+    name: "YouMuDow",
     description:
-      "A Python-based MIPS processor simulator that executes binary-encoded instructions with full register and memory emulation.",
+      "Cross-platform music and video downloader built with Python and yt-dlp: desktop GUI, CLI, download queue, embedded metadata, persistent config, cookie auth, pytest suite and GitHub Actions releases.",
     language: "Python",
-    topics: ["python", "mips", "architecture"],
-  },
-  {
-    name: "CountryApp",
-    description:
-      "An Angular application for exploring the world: search countries by capital, name, or region, with population, flag, and location details.",
-    language: "TypeScript",
-    topics: ["angular", "typescript", "api"],
+    topics: ["python", "yt-dlp", "desktop"],
   },
 ];
 
 const EXCLUDED_NAMES = new Set(["Portfolio", "Ghostalex07", "disgusting", "Web", "pipes-app"]);
 
-// Cuatro tonos, todos por debajo del 80% de saturación y separados del acento en
-// tono. Los 20 colores de GitHub Linguist producían un arcoíris junto al ámbar.
 const LANG_TONES = {
-  accent: "#e7a240", // H 35
-  violet: "#b28dc4", // H 280
-  cyan: "#81a8bb", // H 200
-  neutral: "#75758a", // H 240, la familia de grises del tema
+  accent: "#e8a33d",
+  violet: "#b28dc4",
+  cyan: "#81a8bb",
+  neutral: "#75758a",
 } as const;
 
 const LANG_COLORS: Record<string, keyof typeof LANG_TONES> = {
@@ -75,6 +66,7 @@ const LANG_COLORS: Record<string, keyof typeof LANG_TONES> = {
   Python: "accent",
   Java: "violet",
   Shell: "violet",
+  Verilog: "violet",
 };
 
 function langColor(lang: string | null): string {
@@ -92,19 +84,19 @@ function repoDescription(repo: Repo): string {
 
 function Skeleton() {
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {[0, 1, 2, 3].map((i) => (
+    <div className="mt-2">
+      <p className="border-t border-ink/15 py-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+        Loading repositories
+      </p>
+      {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="relative min-h-[13rem] overflow-hidden rounded-card border border-surface-border bg-surface-raised"
+          className="grid gap-3 border-t border-ink/15 py-6 md:grid-cols-[2.5rem_0.9fr_1.4fr_5rem] md:gap-6"
         >
-          <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-surface-raised via-surface-2 to-surface-raised" />
-          <div className="absolute inset-0 p-6">
-            <div className="mb-4 h-4 w-2/3 animate-pulse rounded-full bg-surface-2" />
-            <div className="mb-2 h-3 w-full animate-pulse rounded-full bg-surface-2" />
-            <div className="mb-2 h-3 w-4/5 animate-pulse rounded-full bg-surface-2" />
-            <div className="h-3 w-2/3 animate-pulse rounded-full bg-surface-2" />
-          </div>
+          <div className="h-3 w-6 animate-pulse bg-ink/10" />
+          <div className="h-4 w-40 animate-pulse bg-ink/10" />
+          <div className="h-3 w-full animate-pulse bg-ink/10" />
+          <div className="h-3 w-20 animate-pulse bg-ink/10" />
         </div>
       ))}
     </div>
@@ -118,8 +110,6 @@ function readCache(): Repo[] | null {
     const parsed = JSON.parse(raw) as { ts: number; data: Repo[] };
     if (Date.now() - parsed.ts > CACHE_TTL) return null;
     if (!Array.isArray(parsed.data) || parsed.data.length === 0) return null;
-    // Validar cada elemento: un null o un primitivo dentro del array provoca un
-    // TypeError en el render y deja la página en blanco.
     const valid = parsed.data.filter(
       (r): r is Repo =>
         !!r &&
@@ -135,7 +125,6 @@ function readCache(): Repo[] | null {
 
 function writeCache(repos: Repo[]) {
   try {
-    // Persistir solo los campos que se usan, no los 80+ que devuelve la API.
     const slim = repos.map((r) => ({
       id: r.id,
       name: r.name,
@@ -177,9 +166,8 @@ export function Projects() {
     if (reduce || loading) return;
     gsap.fromTo(
       ".proj-card",
-      { opacity: 0, y: 28 },
+      { y: 24 },
       {
-        opacity: 1,
         y: 0,
         duration: 0.7,
         ease: "power3.out",
@@ -206,9 +194,6 @@ export function Projects() {
     return () => observer.disconnect();
   }, [repos.length]);
 
-  // El timeout se monta siempre, no solo cuando la red responde ni cuando la seccion
-  // entra en el viewport: si el observer nunca dispara o el fetch se cuelga, el
-  // skeleton tiene que resolverse igualmente.
   useEffect(() => {
     if (!loading) return;
     const timer = setTimeout(() => setLoading(false), 5000);
@@ -243,8 +228,6 @@ export function Projects() {
       })
       .catch((err: unknown) => {
         if (cancelled || (err instanceof DOMException && err.name === "AbortError")) return;
-        // 403 rate-limit, 404, 5xx y error de red llegan aquí: hay que distinguirlo
-        // del "no había repos" para no dejar al visitante con un portfolio vacío.
         setFetchError(true);
       })
       .finally(() => {
@@ -288,152 +271,179 @@ export function Projects() {
       topics: r.topics ?? [],
       featured: false,
     }));
+
   return (
-    <section ref={scope} id="projects" className="relative scroll-mt-24 border-t border-surface-border py-24 md:py-40">
+    <section
+      ref={scope}
+      id="projects"
+      className="on-bone relative scroll-mt-24 border-t border-ink/15 bg-bone py-20 text-ink md:py-28"
+    >
       <div className="mx-auto w-full max-w-[80rem] px-6 sm:px-8 lg:px-12">
-        {/* Titulo, regla y procedencia en un solo renglon. La nota deja de flotar
-            suelta en la esquina superior derecha y pasa a ser el remate de una
-            linea continua; por debajo de sm la regla se retira y la nota cae
-            bajo el titular, nunca se oculta. */}
-        <div className="mb-14 flex flex-wrap items-baseline gap-x-5 gap-y-2 sm:flex-nowrap">
-          <h2 className="text-h2 font-bold tracking-tight text-text-primary">
-            Projects
-          </h2>
-          <span className="hidden h-px flex-1 self-center bg-surface-border sm:block" aria-hidden="true" />
-          <p className="font-mono text-xs text-text-muted">curated + live from GitHub</p>
-        </div>
-
-        {loading ? (
-          <Skeleton />
-        ) : (
+        <div className="grid gap-10 lg:grid-cols-[0.3fr_1fr] lg:gap-16">
           <div>
-            <div className="grid gap-5 md:grid-cols-2">
-              {featured.map((repo) => {
-                const color = langColor(repo.language);
-                return (
-                  <a
-                    key={repo.id}
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="proj-card group relative flex flex-col overflow-hidden rounded-card border border-surface-border bg-surface-raised p-7 transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-accent/30"
-                  >
-                    <div className="mb-4 flex items-start justify-between gap-3">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-                        <h3 className="truncate font-mono text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
-                          {repo.name}
-                        </h3>
-                      </div>
-                    </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-muted">
+              05 / Selected work
+            </p>
+            <p className="mt-5 max-w-[22ch] text-sm leading-relaxed text-ink-muted">
+              Things I've built, broken, and rebuilt. The live data comes from GitHub.
+            </p>
+          </div>
 
-                    <p className="mb-5 flex-1 text-sm leading-relaxed text-text-secondary line-clamp-4 md:text-[0.9375rem]">
-                      {repo.description}
-                    </p>
-
-                    {repo.topics && repo.topics.length > 0 && (
-                      <div className="mb-4 mt-auto flex flex-wrap gap-1.5">
-                        {repo.topics.slice(0, 2).map((topic) => (
-                          <span
-                            key={topic}
-                            className="rounded-pill bg-accent-muted px-2 py-0.5 font-mono text-micro text-accent-soft"
-                          >
-                            {topic}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="mt-auto flex items-center gap-4 border-t border-surface-border/60 pt-4 text-xs text-text-muted">
-                      <span className="flex items-center gap-1">
-                        <Star className="h-3 w-3" weight="regular" /> {repo.stargazers_count}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <GitFork className="h-3 w-3" weight="regular" /> {repo.forks_count}
-                      </span>
-                    </div>
-                  </a>
-                );
-              })}
+          <div>
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/20 pb-6">
+              <h2 className="text-display font-semibold leading-[0.98] tracking-[-0.045em] text-ink">
+                Selected work
+              </h2>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                03 featured / open source
+              </p>
             </div>
 
-            {others.length > 0 && (
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {others.map((repo) => {
-                  const color = langColor(repo.language);
-                  return (
+            {loading ? (
+              <Skeleton />
+            ) : (
+              <div>
+                <div>
+                  {featured.map((repo, index) => {
+                    const color = langColor(repo.language);
+                    return (
+                      <a
+                        key={repo.id}
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="proj-card group grid gap-3 border-b border-ink/15 py-6 transition-colors hover:bg-ink/[0.035] md:grid-cols-[2.5rem_0.9fr_1.4fr_5rem] md:items-start md:gap-6 md:py-8"
+                      >
+                        <span className="font-mono text-[10px] tracking-[0.18em] text-ink-muted">
+                          0{index + 1}
+                        </span>
+
+                        <div className="min-w-0">
+                          <h3 className="text-xl font-semibold tracking-[-0.03em] text-ink transition-colors group-hover:text-accent-ink">
+                            {repo.name}
+                          </h3>
+                          <p className="mt-1.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                            <span
+                              className="h-1.5 w-1.5 shrink-0"
+                              style={{ backgroundColor: color }}
+                              aria-hidden="true"
+                            />
+                            {repo.language ?? "—"}
+                          </p>
+                          {repo.topics.length > 0 && (
+                            <p className="mt-3 font-mono text-[10px] leading-relaxed tracking-[0.08em] text-ink-muted">
+                              {repo.topics.slice(0, 3).join(" / ")}
+                            </p>
+                          )}
+                        </div>
+
+                        <p className="max-w-[58ch] text-sm leading-relaxed text-ink-muted line-clamp-3 md:text-[15px]">
+                          {repo.description}
+                        </p>
+
+                        <div className="flex items-center justify-between gap-4 md:flex-col md:items-end">
+                          <span className="flex items-center gap-3 font-mono text-[10px] text-ink-muted">
+                            <span className="flex items-center gap-1">
+                              <Star className="h-3 w-3" weight="regular" /> {repo.stargazers_count}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <GitFork className="h-3 w-3" weight="regular" /> {repo.forks_count}
+                            </span>
+                          </span>
+                          <ArrowUpRight
+                            className="h-4 w-4 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-ink"
+                            weight="regular"
+                          />
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
+
+                <div className="proj-card mt-12 rounded-card bg-ink p-6 text-bone md:p-8">
+                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-bone/15 pb-5">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-bone/50">
+                        Archive
+                      </p>
+                      <h3 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">
+                        More from GitHub
+                      </h3>
+                    </div>
                     <a
-                      key={repo.id}
-                      href={repo.html_url}
+                      href={`https://github.com/${GITHUB_USERNAME}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="proj-card group relative flex flex-col overflow-hidden rounded-card border border-surface-border bg-surface-raised p-6 transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:border-accent/30"
+                      className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-bone/60 transition-colors hover:text-accent"
                     >
-                      <div className="mb-4 flex min-w-0 items-center gap-3">
-                        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-                        <h3 className="truncate font-mono text-sm font-bold text-text-primary transition-colors group-hover:text-accent">
-                          {repo.name}
-                        </h3>
-                      </div>
-
-                      <p className="mb-5 flex-1 text-sm leading-relaxed text-text-secondary line-clamp-4 md:text-[0.9375rem]">
-                        {repo.description}
-                      </p>
-
-                      {repo.topics.length > 0 && (
-                        <div className="mb-4 mt-auto flex flex-wrap gap-1.5">
-                          {repo.topics.slice(0, 2).map((topic) => (
-                            <span
-                              key={topic}
-                              className="rounded-pill bg-accent-muted px-2 py-0.5 font-mono text-micro text-accent-soft"
-                            >
-                              {topic}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <div className="mt-auto flex items-center gap-4 border-t border-surface-border/60 pt-4 text-xs text-text-muted">
-                        <span className="flex items-center gap-1">
-                          <Star className="h-3 w-3" weight="regular" /> {repo.stargazers_count}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <GitFork className="h-3 w-3" weight="regular" /> {repo.forks_count}
-                        </span>
-                      </div>
+                      github.com/{GITHUB_USERNAME}
+                      <ArrowUpRight className="h-3.5 w-3.5" weight="regular" />
                     </a>
-                  );
-                })}
+                  </div>
+
+                  {others.length > 0 ? (
+                    <div className="grid gap-x-10 sm:grid-cols-2">
+                      {others.map((repo) => (
+                        <a
+                          key={repo.id}
+                          href={repo.html_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group grid grid-cols-[1fr_auto] gap-x-4 border-b border-bone/10 py-4 transition-colors last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0"
+                        >
+                          <div className="min-w-0">
+                            <h4 className="truncate text-sm font-medium text-bone transition-colors group-hover:text-accent">
+                              {repo.name}
+                            </h4>
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-bone/55">
+                              {repo.description}
+                            </p>
+                          </div>
+                          <span className="flex items-center gap-3 self-start font-mono text-[10px] text-bone/45">
+                            <span className="flex items-center gap-1">
+                              <Star className="h-3 w-3" weight="regular" /> {repo.stargazers_count}
+                            </span>
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="pt-5 text-sm text-bone/55">
+                      The full archive lives on GitHub.
+                    </p>
+                  )}
+                </div>
+
+                {fetchError && (
+                  <p className="mt-6 text-sm text-ink-muted">
+                    Live GitHub data is unavailable right now, so only the curated projects are
+                    shown.{" "}
+                    <a
+                      href={`https://github.com/${GITHUB_USERNAME}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 items-center text-accent-ink underline underline-offset-4 hover:text-ink"
+                    >
+                      Browse all repos
+                    </a>
+                  </p>
+                )}
               </div>
             )}
 
-            {fetchError && (
-              <p className="mt-6 text-sm text-text-secondary">
-                Live GitHub data is unavailable right now, so only the curated projects are shown.{" "}
-                <a
-                  href={`https://github.com/${GITHUB_USERNAME}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-accent underline underline-offset-4 hover:text-accent-soft"
-                >
-                  Browse all repos
-                </a>
-              </p>
-            )}
+            <div className="mt-8 flex items-center gap-3">
+              <GithubLogo className="h-4 w-4 text-ink-muted" weight="regular" />
+              <a
+                href={`https://github.com/${GITHUB_USERNAME}`}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex min-h-11 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-accent-ink"
+              >
+                github.com/{GITHUB_USERNAME}
+                <span className="sr-only">opens in new tab</span>
+              </a>
+            </div>
           </div>
-        )}
-
-        <div className="mt-10 flex items-center gap-3">
-          <GithubLogo className="h-4 w-4 text-text-muted" weight="regular" />
-          <a
-            href={`https://github.com/${GITHUB_USERNAME}`}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-1 font-mono text-xs text-text-secondary transition-colors hover:text-accent"
-          >
-            github.com/{GITHUB_USERNAME}
-            <span className="sr-only">opens in new tab</span>
-          </a>
         </div>
       </div>
     </section>
