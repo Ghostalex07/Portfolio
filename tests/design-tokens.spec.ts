@@ -103,22 +103,23 @@ test.describe("Superficies y radios", () => {
     expect(surfaces.legacy, `utilidades rounded-2xl/xl vivas: ${JSON.stringify(surfaces)}`).toBe(0);
   });
 
-  test("el contorno de foco sigue el radio de la pildora (sin 2px)", async ({ page }) => {
-    // verify2.mjs check 8/9
+  test("el CTA principal usa radio de control y foco visible", async ({ page }) => {
     await openApp(page);
-    const pill = page.locator('a[href="#projects"].rounded-pill').first();
-    await expect(pill).toBeAttached();
-    await pill.evaluate((element) => element.focus());
+    const button = page.locator('a[href="#projects"].btn-primary').first();
+    await expect(button).toBeAttached();
+    await button.evaluate((element) => element.focus());
 
-    const outline = await pill.evaluate((element) => {
+    const outline = await button.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
-        outlineRadius: style.borderRadius,
+        radius: style.borderRadius,
         outlineWidth: style.outlineWidth,
         outlineStyle: style.outlineStyle,
       };
     });
 
-    expect(outline.outlineRadius, "el radio del contorno se ha desvisto del elemento").not.toBe("2px");
+    expect(outline.radius, "el CTA debe usar el radio de control de 8px").toBe("8px");
+    expect(outline.outlineWidth).toBe("2px");
+    expect(outline.outlineStyle).toBe("solid");
   });
 });

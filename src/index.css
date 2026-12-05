@@ -1,10 +1,12 @@
 @import "tailwindcss";
+
 @font-face {
   font-family: "Geist";
   src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Geist Mono";
   src: url("../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
@@ -16,50 +18,42 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* Ink and bone. One amber accent, used for signal only. */
   --color-surface: #0b0b0c;
-  --color-surface-raised: #121211;
+  --color-surface-raised: #111110;
   --color-surface-2: #191917;
-  --color-surface-border: #2b2a27;
-  /* Ambar de senal sobre tinta. Los tres grises pasan AA en las tres superficies. */
+  --color-surface-border: #26251f;
   --color-accent: #e8a33d;
   --color-accent-soft: #d99a43;
   --color-accent-muted: rgba(232, 163, 61, 0.1);
   --color-accent-ink: #8a4d00;
-  --color-text-primary: #f1ede4;
-  --color-text-secondary: #a6a199;
-  --color-text-muted: #8b867d;
-  /* Papel calido para el capitulo de proyectos y el cierre. */
+  --color-text-primary: #f2eee6;
+  --color-text-secondary: #b3ada2;
+  --color-text-muted: #a29c91;
   --color-bone: #ece6da;
   --color-bone-deep: #e6dfd1;
   --color-ink: #161513;
   --color-ink-muted: #5c574e;
 
-  /* Una sola superficie de tarjeta, sin excepciones. Antes convivían 3 radios. */
+  /* Controls are 8px, cards 12px, chips stay pills. */
   --radius-chip: 0.25rem;
+  --radius-control: 0.5rem;
   --radius-card: 0.75rem;
   --radius-pill: 9999px;
 
-  /* Sobre un canvas con L=4.3% una sombra negra difusa es invisible. La elevacion
-     la da el paso de relleno (bg-surface-raised), no el blur. shadow-lift existe
-     solo para elementos flotantes que si necesitan separarse del fondo. */
-  --shadow-lift: 0 16px 32px -20px rgba(0, 0, 0, 0.9);
-  /* Superficie flotante (la isla del navbar): necesita mas alcance que shadow-lift
-     porque el elemento cae sobre contenido en scroll, no sobre el canvas vacio.
-     El inset de 1px finge el canto iluminado de un cristal y evita que el borde
-     se lea como una linea muerta. */
-  --shadow-float: 0 18px 40px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  --shadow-lift: 0 10px 24px -18px rgba(0, 0, 0, 0.85);
+  --shadow-float: 0 12px 28px -20px rgba(0, 0, 0, 0.9);
 
-  /* Escala tipográfica propia: cinco H2 idénticos no permitían jerarquía. */
+  /* Kept for the sections that still use the old type utilities. */
   --text-h2: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
   --text-h2-sm: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
   --text-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
-  /* Por encima de h2: la declaracion de About y las credenciales insignia de
-     Certs necesitan una escala propia, no un h2 mas con padding. */
   --text-display: clamp(2rem, 1.05rem + 4vw, 4rem);
   --text-display-sm: clamp(1.5rem, 1.3rem + 1vw, 2.125rem);
   --text-hero: clamp(3rem, 9vw, 7.5rem);
   --text-micro: 0.6875rem;
 
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -69,26 +63,179 @@
       scroll-behavior: smooth;
     }
   }
+
+  html {
+    background: var(--color-surface);
+  }
+
   body {
-    @apply bg-surface text-text-secondary font-sans antialiased;
+    @apply bg-surface font-sans text-text-secondary antialiased;
     font-feature-settings: "ss01", "cv01";
+    text-rendering: optimizeLegibility;
   }
+
   ::selection {
-    @apply bg-accent/25 text-surface;
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    color: var(--color-text-primary);
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply text-text-primary;
+    text-wrap: balance;
   }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    /* Sin border-radius: el outline sigue el radio del elemento, y un radio de 2px
-       dibujaba un cuadrado alrededor de cada pildora. */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer utilities {
-  /* El foco global es ambar de senal; sobre papel necesita la version oscura. */
+  .container-page {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--color-text-muted);
+  }
+
+  .hero-grid {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(236, 230, 218, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(236, 230, 218, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 78%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 78%);
+  }
+
+  .hero-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hero-title {
+    font-size: clamp(3.25rem, 8.5vw, 7rem);
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    padding: 0.6875rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    font-weight: 500;
+    transition:
+      background-color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out),
+      color 200ms var(--ease-out);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-soft);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-surface-border);
+    color: var(--color-text-primary);
+  }
+
+  .btn-secondary:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+    color: var(--color-accent);
+  }
+
+  .btn-ghost {
+    color: var(--color-text-secondary);
+  }
+
+  .btn-ghost:hover {
+    color: var(--color-accent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--radius-pill);
+    padding: 0.375rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--color-text-secondary);
+    transition:
+      border-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+
+  .chip:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+    color: var(--color-text-primary);
+  }
+
+  .reveal {
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .reveal[data-reveal="pending"] {
+    transform: translateY(12px);
+  }
+
+  .reveal[data-reveal="in"] {
+    transform: none;
+  }
+
   .on-bone :focus-visible {
     outline-color: var(--color-accent-ink);
   }
@@ -97,8 +244,6 @@
     content: "";
     position: fixed;
     inset: -50%;
-    /* Entre el contenido (z-10) y el header (z-50): por encima de main, pero sin
-       pintar encima de la navegacion ni del skip link. */
     z-index: 20;
     pointer-events: none;
     opacity: 0.025;
@@ -106,21 +251,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .grain::before {
-      animation: none;
-    }
-    /* Neutraliza animate-ping y animate-pulse, que seguian corriendo en loop
-       infinito para un usuario con reduced motion. */
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+    .reveal,
+    .reveal[data-reveal="pending"] {
+      transform: none;
+      transition: none;
     }
   }
 
-  .text-balance { text-wrap: balance; }
+  .text-balance {
+    text-wrap: balance;
+  }
 }
 
 @media print {
@@ -129,30 +269,32 @@
     color: #000 !important;
     font-size: 11px;
   }
+
   .grain::before,
   header,
   .back-to-top {
     display: none !important;
   }
+
   a::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
   }
-  /* No ensuciar con URLs los enlaces cuyo texto ya es el destino o que solo
-     contienen un icono con aria-label. */
+
   a[aria-label]::after {
     content: "";
   }
+
   section {
     padding: 0.75rem 0 !important;
     break-inside: avoid;
   }
+
   section > div {
     max-width: none !important;
     padding: 0 !important;
   }
-  /* Las superficies de tarjeta son casi negras: sin esto salen cajas oscuras
-     sobre el papel blanco. */
+
   [class*="bg-surface-raised"],
   [class*="bg-surface-2"],
   [class*="bg-bone"],
@@ -161,19 +303,23 @@
     border-color: #ccc !important;
     box-shadow: none !important;
   }
+
   [class*="text-bone"] {
     color: #000 !important;
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li {
     color: #000 !important;
     break-after: avoid;
   }
-  p, li {
-    color: #000 !important;
-  }
-  .hero-card {
-    display: none !important;
-  }
+
   a {
     color: #000 !important;
     text-decoration: underline;

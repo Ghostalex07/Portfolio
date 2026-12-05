@@ -121,6 +121,10 @@ export const test = base.extend<Harness>({
 export { expect };
 
 /** Navega a la raiz del sitio servido por el webServer de Playwright. */
-export async function openApp(page: Page) {
-  await page.goto("/");
+export async function openApp(page: Page, options: { lang?: "es" | "en" } = {}) {
+  const lang = options.lang ?? "es";
+  await page.addInitScript((value: string) => {
+    localStorage.setItem("lang", value);
+  }, lang);
+  await page.goto(`/?lang=${lang}`);
 }
