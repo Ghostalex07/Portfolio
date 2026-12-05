@@ -1,37 +1,31 @@
 import { expect, openApp, test } from "./support/harness";
-import { expectElementsExist, waitForFullyRevealed } from "./support/reveal";
+import { expectElementsExist, measureTranslateY, waitForFullyRevealed } from "./support/reveal";
 
 /**
  * prefers-reduced-motion: reduce.
  *
- * Con la opcion activa la app tiene que desactivar los loops infinitos
- * (animate-ping, animate-pulse) y no esconder contenido con reveals que nunca
- * se animan.
+ * Con la opcion activa la app no debe animar los reveals ni esconder contenido.
  */
 test.describe("prefers-reduced-motion", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("animate-ping neutralizado con prefers-reduced-motion", async ({ page }) => {
-    // verify2.mjs check 7/9
+  test("los reveals se resuelven sin transicion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openApp(page);
 
-    const ping = page.locator(".animate-ping").first();
-    await expect(ping).toBeAttached();
+    const reveal = page.locator("#about .about-reveal").first();
+    await expect(reveal).toHaveAttribute("data-reveal", "in");
 
-    const animation = await ping.evaluate((element) => {
-      const style = getComputedStyle(element);
-      return { duration: style.animationDuration, iterations: style.animationIterationCount };
+    const style = await reveal.evaluate((element) => {
+      const computed = getComputedStyle(element);
+      return { transform: computed.transform, duration: computed.transitionDuration };
     });
 
-    const neutralised =
-      Number.parseFloat(animation.duration) < 0.01 || animation.iterations === "1";
-    expect(neutralised, `animation=${JSON.stringify(animation)}`).toBe(true);
+    expect(style.transform).toBe("none");
+    expect(Number.parseFloat(style.duration)).toBeLessThan(0.01);
   });
 
   test("con reduced-motion nada queda en opacity 0", async ({ page }) => {
-    // verify2.mjs check 9/9: los reveals de GSAP se saltan con reduce, asi que
-    // los elementos tienen que quedarse en su opacity natural.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openApp(page);
 
@@ -40,8 +34,10 @@ test.describe("prefers-reduced-motion", () => {
 
     await expectElementsExist(page, ".cert-reveal");
     const stats = await waitForFullyRevealed(page, "", ".cert-reveal");
+    const shifts = await measureTranslateY(page, ".cert-reveal");
 
     expect(stats.total, "no hay .cert-reveal en el DOM").toBeGreaterThan(0);
     expect(stats.hidden).toBe(0);
+    expect(shifts.every((value) => Math.abs(value) < 1)).toBe(true);
   });
 });

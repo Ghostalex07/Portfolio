@@ -1,15 +1,14 @@
 import { expect, openApp, test } from "./support/harness";
 import {
   expectElementsExist,
+  measureTranslateY,
   scrollThroughPage,
   waitForFullyRevealed,
 } from "./support/reveal";
 
 /**
- * Regressiones de GSAP: los ScrollTrigger de una seccion se mataban entre si y
- * dejaban contenido en opacity 0 para siempre (bugs 1-4 del fix anterior).
- *
- * Cada check corresponde a uno de los scripts CDP /tmp/opencode/verify.mjs.
+ * Regressiones de los reveals: cada seccion debe quedar visible y sin
+ * translateY residual, sin depender de opacidad ni de un tween a medias.
  */
 
 /** Seccion y selector de sus elementos animables, tal como los usa el original. */
@@ -21,7 +20,7 @@ const REVEALED_SECTIONS = [
   { id: "certs", selector: ".cert-reveal" },
 ] as const;
 
-test.describe("Reveals de GSAP", () => {
+test.describe("Reveals de sección", () => {
   test("hero-line presentes en DOM", async ({ page }) => {
     // verify.mjs check 1/12
     await openApp(page);
@@ -64,6 +63,29 @@ test.describe("Reveals de GSAP", () => {
 
     expect(stillMoving, `transform residual en .hero-line: ${JSON.stringify(transforms)}`).toEqual([]);
     expect(transforms, "no hay .hero-line que medir").toHaveLength(2);
+  });
+
+  test("about y experience terminan sin translateY residual", async ({ page }) => {
+    await openApp(page);
+
+    for (const selector of [".about-reveal", ".exp-item"]) {
+      const elements = page.locator(selector);
+      const count = await elements.count();
+
+      for (let index = 0; index < count; index += 1) {
+        await elements.nth(index).evaluate((element) => {
+          element.scrollIntoView({ block: "center" });
+        });
+        await expect(elements.nth(index)).toHaveAttribute("data-reveal", "in");
+      }
+
+      await expect
+        .poll(
+          async () => (await measureTranslateY(page, selector)).map((value) => Math.abs(value) < 1),
+          { message: `${selector} sigue desplazado` },
+        )
+        .not.toContain(false);
+    }
   });
 
   test("ninguna seccion deja elementos en opacity 0", async ({ page }) => {

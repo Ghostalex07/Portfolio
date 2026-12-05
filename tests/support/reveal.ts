@@ -2,11 +2,11 @@ import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
 /**
- * Helpers de medicion para los reveals de GSAP.
+ * Helpers de medicion para los reveals.
  *
- * Los scripts CDP midian con un sleep fijo y luego comparaban. Aqui se usa
- * expect.poll con el mismo umbral (opacity >= 0.9), que es la misma garantia
- * pero sin depender de que el tween haya acabado justo en el milisegundo N.
+ * expect.poll evita depender de que la transicion haya acabado justo en el
+ * milisegundo N. Los reveals nuevos solo mueven transform; la opacidad se
+ * mantiene a 1 para que el contenido sea visible sin JavaScript.
  */
 export interface RevealStats {
   /** Elementos que coinciden con el selector. */
@@ -25,6 +25,30 @@ export async function measureReveal(page: Page, root: string, selector: string):
         total: elements.length,
         hidden: elements.filter((element) => Number(getComputedStyle(element).opacity) < 0.9).length,
       };
+    },
+    { root, selector },
+  );
+}
+
+/** Devuelve el translateY resuelto de cada elemento del selector. */
+export async function measureTranslateY(
+  page: Page,
+  selector: string,
+  root = "",
+): Promise<number[]> {
+  return page.evaluate(
+    ({ root: rootSelector, selector: target }) => {
+      const scope = rootSelector ? document.querySelector(rootSelector) : document;
+      const elements = scope ? Array.from(scope.querySelectorAll(target)) : [];
+      return elements.map((element) => {
+        const transform = getComputedStyle(element).transform;
+        if (!transform || transform === "none") return 0;
+        try {
+          return new DOMMatrixReadOnly(transform).m42;
+        } catch {
+          return 0;
+        }
+      });
     },
     { root, selector },
   );
