@@ -6,7 +6,8 @@ import { expect, test } from "@playwright/test";
 const ROOT = process.cwd();
 
 /** Un movil español completo, con prefijo y separadores opcionales. */
-const PHONE_RE = /(?:\+?34[\s.-]?)?(?:6|7)\d{2}[\s.-]?\d{3}[\s.-]?\d{3}/;
+const PHONE_RE =
+  /(?<!\d)(?:\+?34[\s.-]?)?(?:6|7)\d{2}[\s.-]?\d{3}[\s.-]?\d{3}(?!\d)/;
 const TEL_RE = /\btel:\/\//i;
 const LOCAL_PATH_RE = /(?:\/home\/|\/Users\/|[A-Za-z]:\\|alejandro-blanco-portfolio)/;
 /** En el stream comprimido de un PDF, "x:\\" puede ser ruido binario; solo buscamos raices reales. */

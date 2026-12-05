@@ -1,60 +1,94 @@
 # Portfolio
 
-My personal portfolio website built with React, Vite, and Tailwind CSS.
+One-page portfolio for Alejandro Blanco: full-stack development, QA automation and security.
+Bilingual ES/EN, built with React, Vite and Tailwind CSS.
 
-🌐 **Live Site**: https://ghostalex07.github.io/Portfolio/
+**Live site:** https://ghostalex07.github.io/Portfolio/
 
+## Stack
 
-## 🛠️ Tech Stack
-
-| Category | Technology |
-|----------|------------|
-| Framework | React 19 |
-| Build Tool | Vite 6 |
+| Area | Technology |
+|------|------------|
+| UI | React 19 + TypeScript |
+| Build | Vite 6 |
 | Styling | Tailwind CSS 4 |
-| Animations | GSAP + Motion |
 | Icons | Phosphor Icons |
-| Language | TypeScript |
+| Typography | Geist Sans / Geist Mono, bundled locally |
+| Motion | CSS transitions + IntersectionObserver |
+| Tests | Playwright (Chromium, Firefox, WebKit) + axe-core |
 
-## 📋 Available Scripts
+No animation library and no runtime GitHub request: the page is fully static after the build.
+
+## Scripts
 
 | Command | Description |
-|--------|-------------|
-| `npm run dev` | Start dev server on port 3000 |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run TypeScript type check |
-| `npm test` | Run the Playwright suite (Chromium) |
+|---------|-------------|
+| `npm run dev` | Vite dev server on port 3000 |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | TypeScript type check (`tsc --noEmit`) |
+| `npm test` | Playwright suite in the three browsers |
+| `npm run fetch:repos` | Refresh `src/data/repos.json` from the GitHub API |
+| `npm run fetch:repos -- --check` | Validate the committed repo data without network |
+| `npm run build:og` | Regenerate `public/og.png` (1200×630) |
 
-## 📁 Project Structure
+## Structure
 
 ```
-Portfolio/
-├── src/
-│   ├── App.tsx                  # Main app
-│   ├── main.tsx                 # Entry point
-│   ├── index.css                # Global styles & theme
-│   ├── hooks/
-│   │   └── useGSAP.ts           # GSAP + ScrollTrigger hook
-│   └── components/
-│       ├── Navbar.tsx           # Fixed nav with active section and mobile menu
-│       ├── Hero.tsx             # Headline, status panel and CTAs
-│       ├── About.tsx            # Profile, principles and education
-│       ├── Experience.tsx       # Role-led experience ledger
-│       ├── Skills.tsx           # Four skill groups with core markers
-│       ├── Projects.tsx         # Selected work + live GitHub repos
-│       ├── Certifications.tsx   # Featured credentials and compact list
-│       ├── BackToTop.tsx        # Scroll to top
-│       └── Footer.tsx           # Contact, copy email and location
-├── public/                      # Static assets (favicon, robots.txt, ai.txt, 404)
-├── package.json
-└── vite.config.ts
+src/
+├── content/                 # ES/EN copy, typed and separated from UI
+├── i18n/                    # LanguageProvider + useLanguage
+├── hooks/                   # useReveal, useScrolled
+├── components/
+│   ├── ui/                  # Button, Reveal, SectionLabel
+│   ├── Navbar.tsx           # Compact nav, language switch, mobile focus trap
+│   ├── Hero.tsx             # Name, role, intro, two CTAs
+│   ├── About.tsx            # Two paragraphs + outside-work line
+│   ├── Experience.tsx       # Timeline
+│   ├── Skills.tsx           # Four chip groups
+│   ├── Projects.tsx         # Three selected projects
+│   ├── ProjectDiagram.tsx   # Inline SVG diagrams
+│   ├── Certifications.tsx   # Three featured + compact list
+│   ├── Contact.tsx          # Email copy, links, CV download
+│   └── Footer.tsx
+├── lib/repos.ts             # Typed repo data + fallback
+└── data/repos.json          # Generated at build time, committed
 ```
 
-## 🔧 Deployment
+## Build-time data
 
-Automatically deploys to GitHub Pages via GitHub Actions on push to main.
+`scripts/fetch-repos.mjs` requests the three public repositories from
+`api.github.com` and writes only `html_url`, `language`, `stargazers_count` and
+`pushed_at` to `src/data/repos.json`. If the request fails, the script keeps the
+committed JSON and exits successfully, so a build never depends on GitHub being
+available.
 
----
+The deploy workflow runs `npm run fetch:repos` before `npm run build` and passes
+`GITHUB_TOKEN`. The browser never calls the GitHub API.
 
-*Author: Alejandro Blanco*
+## CVs
+
+`scripts/build_cv.py` regenerates the two public PDFs in `public/cv/`:
+
+- `alejandro-blanco-cv-es.pdf`
+- `alejandro-blanco-cv-en.pdf`
+
+They contain email, LinkedIn, GitHub and the portfolio URL, but no phone number.
+The original PDFs are ignored by git. Regenerating requires Python and
+`reportlab`: `python3 scripts/build_cv.py`.
+
+## Tests
+
+`npm test` builds/serves `dist/` through `tests/support/serve.mjs` and runs the
+suite against the production build. It covers content, i18n, keyboard access,
+mobile menu, reduced motion, metadata, links, privacy, bundle budgets and axe
+checks. The only external data source is the committed repo JSON.
+
+## Deployment
+
+Pushes to `main` run `.github/workflows/deploy.yml`: tests first, then repo
+refresh, build and deploy of `dist/` to `gh-pages`. The site is served from
+GitHub Pages with `base: './'`.
+
+Design notes live in [`docs/DESIGN.md`](docs/DESIGN.md); the redesign report is
+[`docs/redesign-report.md`](docs/redesign-report.md).

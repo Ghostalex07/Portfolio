@@ -1,10 +1,13 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "@playwright/test";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
-const OUT = new URL("../docs/screenshots/checkpoint-2/", import.meta.url).pathname;
+const phase = process.argv[2] === "before" ? "before" : "after";
+const OUT = new URL(`../docs/screenshots/${phase}/`, import.meta.url).pathname;
+const LANGS = ["es", "en"];
+const WIDTHS = [1440, 1024, 768, 390, 320];
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -41,39 +44,28 @@ const server = createServer(async (req, res) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const { port } = server.address();
 const base = `http://127.0.0.1:${port}`;
+await mkdir(OUT, { recursive: true });
 
 const browser = await chromium.launch();
-const shots = [
-  { name: "hero-1440-es", viewport: { width: 1440, height: 900 }, lang: "es" },
-  { name: "hero-1440-en", viewport: { width: 1440, height: 900 }, lang: "en" },
-  { name: "hero-390-es", viewport: { width: 390, height: 844 }, lang: "es" },
-  { name: "hero-390-en", viewport: { width: 390, height: 844 }, lang: "en" },
-];
-
-for (const shot of shots) {
-  const context = await browser.newContext({
-    viewport: shot.viewport,
-    locale: shot.lang === "es" ? "es-ES" : "en-US",
-    reducedMotion: "reduce",
-  });
-  const page = await context.newPage();
-  await page.goto(`${base}/?lang=${shot.lang}`, { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(250);
-
-  const hero = page.locator("section[aria-labelledby='hero-title']");
-  const box = await hero.boundingBox();
-  await page.screenshot({
-    path: join(OUT, `${shot.name}.png`),
-    clip: {
-      x: 0,
-      y: 0,
-      width: shot.viewport.width,
-      height: Math.ceil(box?.y ?? 0) + Math.ceil(box?.height ?? shot.viewport.height),
-    },
-  });
-  await context.close();
-  console.log(`${shot.name}.png`);
+for (const lang of LANGS) {
+  for (const width of WIDTHS) {
+    const height = width >= 1024 ? 900 : width >= 768 ? 1024 : 844;
+    const context = await browser.newContext({
+      viewport: { width, height },
+      locale: lang === "es" ? "es-ES" : "en-US",
+      reducedMotion: "reduce",
+    });
+    const page = await context.newPage();
+    await page.goto(`${base}/?lang=${lang}`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(250);
+    await page.screenshot({
+      path: join(OUT, `${width}-${lang}.png`),
+      fullPage: true,
+    });
+    await context.close();
+    console.log(`${width}-${lang}.png`);
+  }
 }
 
 await browser.close();

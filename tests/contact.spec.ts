@@ -23,8 +23,17 @@ test.describe("Contacto", () => {
     );
   });
 
-  test("el boton copia el email al portapapeles", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  test("el boton copia el email al portapapeles", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: async (text: string) => {
+            (window as unknown as { __copied: string }).__copied = text;
+          },
+        },
+      });
+    });
     await openApp(page, { lang: "es" });
 
     const button = page.locator("button[data-copy-email]");
@@ -33,9 +42,9 @@ test.describe("Contacto", () => {
 
     await expect(button).toHaveText("Copiado");
     await expect(page.locator("#contact [aria-live='polite']")).toHaveText("Copiado");
-    await expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "Alejandro.bj007@gmail.com",
-    );
+    await expect(
+      page.evaluate(() => (window as unknown as { __copied?: string }).__copied),
+    ).resolves.toBe("Alejandro.bj007@gmail.com");
   });
 
   test("el footer enlaza al codigo fuente y a volver arriba", async ({ page }) => {
