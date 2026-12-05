@@ -370,8 +370,8 @@ export interface Content {
   skills: { label: string; groups: SkillGroup[]; };
   projects: { label: string; items: ProjectCopy[]; repoLabel: string; };
   certifications: { label: string; featured: Certification[]; rest: Certification[]; };
-  contact: { label: string; heading: string; email: string; copy: string; copied: string; github: string; linkedin: string; cvEs: string; cvEn: string; };
-  footer: { copyright: string; backToTop: string; };
+  contact: { label: string; heading: string; location: string; email: string; copy: string; copied: string; github: string; linkedin: string; cvEs: string; cvEn: string; };
+  footer: { copyright: string; sourceLabel: string; sourceUrl: string; backToTop: string; cvNote: string; };
 }
 ```
 
