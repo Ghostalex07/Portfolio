@@ -32,16 +32,16 @@ The initial JS budget in `tests/bundle.spec.ts` is 90 kB gzip; the current build
 
 ## Lighthouse
 
-Mobile run with Lighthouse 12 against `http://127.0.0.1:4175/?lang=es`:
+Mobile run with Lighthouse 12 against a local preview of the production build:
 
 | Category | Score |
 |---|---:|
-| Performance | 98 |
+| Performance | 97 |
 | Accessibility | 100 |
 | Best practices | 100 |
 | SEO | 100 |
 
-Metrics: LCP 2.0 s, CLS 0, TBT 10 ms. Raw JSON in `docs/lighthouse/mobile.json`.
+Metrics: LCP 2.1 s, CLS 0, TBT 0 ms. Raw JSON in `docs/lighthouse/mobile.json`.
 
 ## Verification
 
