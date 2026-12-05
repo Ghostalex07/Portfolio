@@ -17,7 +17,7 @@ test.describe("Bilingue ES/EN", () => {
       "I build full-stack software and automate the tests that keep it stable. Currently at DIGITAL55.",
     );
     await expect(page.locator("a[href='#projects'].btn-primary")).toHaveText("View projects");
-    await expect(page.locator("a[download]")).toHaveAttribute(
+    await expect(page.locator("section[aria-labelledby='hero-title'] a[download]")).toHaveAttribute(
       "href",
       "./cv/alejandro-blanco-cv-en.pdf",
     );
