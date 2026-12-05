@@ -9,3 +9,7 @@ coverage/
 .opencode/
 opencode.json
 test-results/
+
+# CV sources contain a phone number; only the sanitized public/cv copies are tracked.
+/CV_Alejandro_Blanco_Jimenez.pdf
+/CV_Alejandro_Blanco_Jimenez_EN.pdf
