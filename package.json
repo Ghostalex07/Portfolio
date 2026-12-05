@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "fetch:repos": "node scripts/fetch-repos.mjs",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "test": "playwright test"

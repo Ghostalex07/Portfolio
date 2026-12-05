@@ -236,6 +236,29 @@
     transform: none;
   }
 
+  .proj-card {
+    overflow: hidden;
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-raised);
+    transition:
+      border-color 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .proj-card:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-surface-border));
+  }
+
+  .proj-card[data-reveal="in"]:hover {
+    transform: translateY(-2px);
+  }
+
+  .proj-media {
+    border-bottom: 1px solid var(--color-surface-border);
+    background: #141412;
+  }
+
   .on-bone :focus-visible {
     outline-color: var(--color-accent-ink);
   }
@@ -255,6 +278,10 @@
     .reveal[data-reveal="pending"] {
       transform: none;
       transition: none;
+    }
+
+    .proj-card[data-reveal="in"]:hover {
+      transform: none;
     }
   }
 

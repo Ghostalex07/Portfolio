@@ -39,15 +39,11 @@ test.describe("Consola sin errores", () => {
   });
 });
 
-test.describe("Consola sin errores con cache corrupta", () => {
-  test.use({ github: { mode: "ok", cache: "corrupt" } });
-
-  test("sin excepciones en consola recuperandose de la cache corrupta", async ({
-    page,
-    consoleErrors,
-  }) => {
-    // Mismo check (12/12) sobre la ruta de recuperacion: readCache() descarta
-    // el elemento invalido y la pagina monta sin que el ErrorBoundary salte.
+test.describe("Consola sin errores con cache antigua corrupta", () => {
+  test("sin excepciones en consola ignorando la cache antigua", async ({ page, consoleErrors }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("gh-repos-cache", JSON.stringify({ ts: Date.now(), data: [null] }));
+    });
     await openApp(page);
     await scrollThroughPage(page);
 

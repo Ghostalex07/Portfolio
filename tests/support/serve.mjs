@@ -28,7 +28,7 @@ const HOST = process.env.TEST_HOST ?? "127.0.0.1";
 const PORT = Number(process.env.TEST_PORT ?? 4174);
 
 /** Cualquier cambio aqui obliga a reconstruir antes de testear. */
-const BUILD_INPUTS = ["src", "index.html", "vite.config.ts", "package.json"];
+const BUILD_INPUTS = ["src", "public", "scripts", "index.html", "vite.config.ts", "package.json"];
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
