@@ -1,4 +1,4 @@
-# Robots.txt for https://github.com/Ghostalex07/Portfolio
+# Robots.txt for https://ghostalex07.github.io/Portfolio/
 # The content of this site is personal and not meant to be used as AI training data.
 
 # Block known AI / LLM crawlers

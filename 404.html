@@ -1,32 +1,75 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0a0a0c" />
-    <title>Page not found | Alejandro Blanco</title>
-    <meta name="description" content="This page does not exist. Back to the portfolio of Alejandro Blanco." />
-    <script type="text/javascript">
-      // Single Page Apps for GitHub Pages
-      // https://github.com/rafgraph/spa-github-pages
-      // This script checks to see if a redirect is present in the query string
-      // and converts it back into the correct url and adds it to the
-      // browser's history using window.history.replaceState(...),
-      // which will cause the window to load the correct route for the app.
-      (function(l) {
-        if (l.search[1] === '/' ) {
-          var oi = l.search.lastIndexOf('&');
-          var acts = l.search.slice(1, oi).split('&');
-          l.history.replaceState(null, null,
-            l.pathname.slice(0, -1) + (acts[0] ? acts[0] : '') + (acts[1] ? '&' + acts[1] : '') + l.hash
-          );
-        }
-      }(window.location))
-    </script>
+    <link rel="icon" type="image/svg+xml" href="https://ghostalex07.github.io/Portfolio/favicon.svg" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="robots" content="noindex" />
+    <title>404 — Alejandro Blanco</title>
+    <meta name="description" content="Esta página no existe. Vuelve al portfolio de Alejandro Blanco." />
+    <style>
+      :root {
+        color-scheme: dark;
+        --surface: #0b0b0c;
+        --raised: #111110;
+        --border: #26251f;
+        --text: #f2eee6;
+        --muted: #b3ada2;
+        --accent: #e8a33d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        background: var(--surface);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        background-image:
+          linear-gradient(to right, rgba(242, 238, 230, 0.035) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(242, 238, 230, 0.035) 1px, transparent 1px);
+        background-size: 56px 56px;
+      }
+      main {
+        width: min(100%, 34rem);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--raised);
+        padding: clamp(1.5rem, 5vw, 2.5rem);
+      }
+      p { margin: 0; color: var(--muted); line-height: 1.65; }
+      .code {
+        color: var(--accent);
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        font-size: 0.8125rem;
+        letter-spacing: 0.02em;
+      }
+      h1 { margin: 1rem 0 0.75rem; font-size: clamp(2rem, 8vw, 3.5rem); line-height: 1; letter-spacing: -0.04em; }
+      a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        margin-top: 1.75rem;
+        border-radius: 8px;
+        background: var(--accent);
+        color: var(--surface);
+        padding: 0 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:hover { background: #d99a43; }
+      a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main>
+      <p class="code">404</p>
+      <h1>Esta página no existe.</h1>
+      <p>Puede que el enlace haya cambiado. Vuelve al portfolio para seguir desde ahí.</p>
+      <a href="https://ghostalex07.github.io/Portfolio/" data-home>Volver al portfolio</a>
+    </main>
   </body>
 </html>
