@@ -38,6 +38,8 @@ function textFiles(): string[] {
   return [
     ...walk(join(ROOT, "src")),
     ...walk(join(ROOT, "public")),
+    ...walk(join(ROOT, "scripts")),
+    ...walk(join(ROOT, ".github")),
     join(ROOT, "index.html"),
     join(ROOT, "README.md"),
     join(ROOT, "AGENTS.md"),
@@ -84,7 +86,7 @@ test.describe("Privacidad", () => {
       expect(text, `${file} no debe contener etiquetas de telefono`).not.toMatch(
         /\b(?:tel[eé]fono|phone|m[oó]vil)\b/i,
       );
-      expect(text).toContain("alejandro.b.j.007@gmail.com");
+      expect(text).toContain("Alejandro.bj007@gmail.com");
       expect(text).toContain("linkedin.com/in/alejandroblancojimenez");
       expect(text).toContain("github.com/Ghostalex07");
       expect(text).toContain("ghostalex07.github.io/Portfolio");

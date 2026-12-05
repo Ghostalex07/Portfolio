@@ -29,7 +29,7 @@ MUTED = colors.HexColor("#5c574e")
 ACCENT = colors.HexColor("#8a4d00")
 RULE = colors.HexColor("#b8ab94")
 
-EMAIL = "alejandro.b.j.007@gmail.com"
+EMAIL = "Alejandro.bj007@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/alejandroblancojimenez/"
 GITHUB = "https://github.com/Ghostalex07"
 PORTFOLIO = "https://ghostalex07.github.io/Portfolio/"

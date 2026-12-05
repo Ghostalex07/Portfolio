@@ -170,6 +170,12 @@ export const es: Content = {
     cvEs: "./cv/alejandro-blanco-cv-es.pdf",
     cvEn: "./cv/alejandro-blanco-cv-en.pdf",
   },
+  error: {
+    title: "Algo se rompió por mi parte.",
+    body: "La página no ha podido renderizarse. Recargar suele arreglarlo; si vuelve a pasar, mándame el error de la consola.",
+    reload: "Recargar",
+    report: "Reportarlo",
+  },
   footer: {
     copyright: "© 2026 Alejandro Blanco",
     sourceLabel: "Código fuente",

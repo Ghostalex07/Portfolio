@@ -170,6 +170,12 @@ export const en: Content = {
     cvEs: "./cv/alejandro-blanco-cv-es.pdf",
     cvEn: "./cv/alejandro-blanco-cv-en.pdf",
   },
+  error: {
+    title: "Something broke on my side.",
+    body: "The page failed to render. Reloading usually fixes it; if it happens again, send me the console error.",
+    reload: "Reload",
+    report: "Report it",
+  },
   footer: {
     copyright: "© 2026 Alejandro Blanco",
     sourceLabel: "Source code",

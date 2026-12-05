@@ -46,8 +46,8 @@ Metrics: LCP 2.0 s, CLS 0, TBT 10 ms. Raw JSON in `docs/lighthouse/mobile.json`.
 ## Verification
 
 - `npm run lint` — passes (`tsc --noEmit`).
-- `npm run build` — passes: HTML 4.49 kB / 1.47 kB gzip; CSS 31.44 kB / 6.94 kB gzip; initial JS 244.95 kB / 74.53 kB gzip.
-- `npm test` — **264 passed** (1.7 min) across Chromium, Firefox and WebKit.
+- `npm run build` — passes: HTML 4.49 kB / 1.47 kB gzip; CSS 30.59 kB / 6.91 kB gzip; initial JS 245.06 kB / 74.59 kB gzip.
+- `npm test` — **264 passed** (1.4 min) across Chromium, Firefox and WebKit.
 - `npm run fetch:repos -- --check` — three repositories, real URLs.
 - `tests/privacy.spec.ts` — no phone in source, public files, docs or generated PDFs; no local paths in PDFs.
 - `tests/accessibility.spec.ts` — axe WCAG 2.2 A/AA, Spanish and English, 1440 and 390, mobile menu and skip link.

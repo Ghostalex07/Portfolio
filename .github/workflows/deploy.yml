@@ -6,7 +6,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   test:
@@ -23,13 +23,16 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies 📦
-        run: npm install
+        run: npm ci
+
+      - name: Type check 🧭
+        run: npm run lint
 
       - name: Install Playwright browsers 🎭
         run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Install PDF tooling 📄
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils binutils
 
       # Los specs corren contra el build de produccion: tests/support/serve.mjs
       # reconstruye dist/ si las fuentes cambiaron. Los repos se leen del JSON
@@ -48,6 +51,8 @@ jobs:
   build-and-deploy:
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
@@ -59,7 +64,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies 📦
-        run: npm install
+        run: npm ci
 
       - name: Refresh project data 🔄
         run: npm run fetch:repos

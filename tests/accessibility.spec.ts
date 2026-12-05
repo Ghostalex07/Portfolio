@@ -2,7 +2,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { expect, openApp, test } from "./support/harness";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const IMPACTS = new Set(["critical", "serious"]);
+const IMPACTS = new Set(["critical", "serious", "moderate", "minor"]);
 
 async function expectNoSeriousViolations(page: Parameters<typeof openApp>[0]) {
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();

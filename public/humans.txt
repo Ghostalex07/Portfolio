@@ -7,7 +7,7 @@ GitHub: https://github.com/Ghostalex07
 LinkedIn: https://www.linkedin.com/in/alejandroblancojimenez/
 
 /* SITE */
-Built with: React, TypeScript, Vite, Tailwind CSS, GSAP, Motion
+Built with: React, TypeScript, Vite, Tailwind CSS
 Hosted on: GitHub Pages
 First launch: 2026
 

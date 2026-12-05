@@ -84,6 +84,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <div
+            role="group"
             className="flex items-center rounded-control border border-surface-border p-0.5"
             aria-label={lang === "es" ? "Idioma" : "Language"}
           >
@@ -94,7 +95,7 @@ export function Navbar() {
                 data-lang={option}
                 aria-pressed={lang === option}
                 onClick={() => setLang(option)}
-                className={`min-h-9 rounded-[6px] px-2 text-xs font-medium transition-colors ${
+                className={`min-h-11 rounded-[6px] px-2 text-xs font-medium transition-colors ${
                   lang === option
                     ? "bg-surface-raised text-text-primary"
                     : "text-text-muted hover:text-text-primary"

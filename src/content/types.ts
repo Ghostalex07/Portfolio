@@ -88,6 +88,12 @@ export interface Content {
     cvEs: string;
     cvEn: string;
   };
+  error: {
+    title: string;
+    body: string;
+    reload: string;
+    report: string;
+  };
   footer: {
     copyright: string;
     sourceLabel: string;
