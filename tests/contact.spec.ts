@@ -58,7 +58,7 @@ test.describe("Contacto", () => {
     await expect(page.locator("#contact-title")).toHaveText("Let's talk.");
     await expect(contact.getByText("Madrid, Spain")).toBeVisible();
     await expect(contact.locator('a[href="./cv/alejandro-blanco-cv-es.pdf"]')).toHaveAccessibleName(
-      "Download CV in Spanish",
+      "CV ES — Download CV in Spanish",
     );
     await expect(page.locator("footer")).toContainText("Source code");
     await expect(page.locator("footer")).toContainText("Back to top");

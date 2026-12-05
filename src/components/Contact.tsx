@@ -141,7 +141,7 @@ export function Contact() {
                 <a
                   href={t.contact.cvEs}
                   download
-                  aria-label={cvAria.es}
+                  aria-label={`CV ES — ${cvAria.es}`}
                   className="group flex min-h-11 items-center justify-between border-b border-surface-border py-3 text-sm text-text-secondary transition-colors hover:text-accent"
                 >
                   CV ES
@@ -153,7 +153,7 @@ export function Contact() {
                 <a
                   href={t.contact.cvEn}
                   download
-                  aria-label={cvAria.en}
+                  aria-label={`CV EN — ${cvAria.en}`}
                   className="group flex min-h-11 items-center justify-between border-b border-surface-border py-3 text-sm text-text-secondary transition-colors hover:text-accent"
                 >
                   CV EN

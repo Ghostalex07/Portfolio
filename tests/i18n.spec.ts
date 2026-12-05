@@ -21,7 +21,7 @@ test.describe("Bilingue ES/EN", () => {
       "href",
       "./cv/alejandro-blanco-cv-en.pdf",
     );
-    await expect(page).toHaveTitle("Alejandro Blanco — Full-stack developer & QA");
+    await expect(page).toHaveTitle("Alejandro Blanco — Full-stack developer, QA & security");
 
     const state = await page.evaluate(() => ({
       stored: localStorage.getItem("lang"),
@@ -31,7 +31,7 @@ test.describe("Bilingue ES/EN", () => {
 
     expect(state.stored).toBe("en");
     expect(state.url).toContain("lang=en");
-    expect(state.description).toContain("full-stack developer and QA automation engineer");
+    expect(state.description).toContain("Software, test automation and security");
   });
 
   test("la eleccion persiste al recargar", async ({ page }) => {

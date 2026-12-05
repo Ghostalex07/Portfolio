@@ -47,11 +47,22 @@ function syncDocument(lang: Language) {
   const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
   if (description) description.content = t.meta.description;
 
+  const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+  if (ogTitle) ogTitle.content = t.meta.title;
+
   const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
   if (ogDescription) ogDescription.content = t.meta.description;
 
   const ogLocale = document.querySelector<HTMLMetaElement>('meta[property="og:locale"]');
   if (ogLocale) ogLocale.content = t.meta.ogLocale;
+
+  const ogAlternate = document.querySelector<HTMLMetaElement>(
+    'meta[property="og:locale:alternate"]',
+  );
+  if (ogAlternate) ogAlternate.content = lang === "es" ? "en_US" : "es_ES";
+
+  const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+  if (twitterTitle) twitterTitle.content = t.meta.title;
 
   const twitterDescription = document.querySelector<HTMLMetaElement>(
     'meta[name="twitter:description"]',

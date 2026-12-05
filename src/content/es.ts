@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const es: Content = {
   meta: {
-    title: "Alejandro Blanco — Full-stack developer y QA",
+    title: "Alejandro Blanco — Full-stack developer, QA y seguridad",
     description:
-      "Portfolio de Alejandro Blanco, desarrollador full-stack y QA automation en Madrid. Proyectos, experiencia y contacto.",
+      "Portfolio de Alejandro Blanco, desarrollador full-stack en Madrid. Software, automatización de pruebas y seguridad.",
     ogLocale: "es_ES",
   },
   nav: [
